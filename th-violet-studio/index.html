@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07051a; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+
+      /* Camera wrappers: the footage and the cut-out move together, the big words stay put. */
+      .cam { position: absolute; inset: 0; transform-origin: 62% 22%; }
+      .cam video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #cam-plate { z-index: 1; }
+      #cam-cut { z-index: 4; }
+
+      /* Violet studio light: a glow behind the head and a dark floor, drawn over the plate. */
+      #atmos {
+        position: absolute; inset: 0; z-index: 2; pointer-events: none;
+        background:
+          radial-gradient(ellipse 70% 38% at 62% 20%, rgba(124, 92, 255, 0.42), rgba(124, 92, 255, 0) 70%),
+          linear-gradient(180deg, rgba(20, 10, 60, 0.35) 0%, rgba(20, 10, 60, 0) 30%, rgba(7, 5, 26, 0) 62%, rgba(7, 5, 26, 0.75) 100%);
+        mix-blend-mode: screen;
+      }
+      #floor {
+        position: absolute; inset: 0; z-index: 2; pointer-events: none;
+        background: linear-gradient(180deg, rgba(7, 5, 26, 0) 60%, rgba(7, 5, 26, 0.7) 100%);
+      }
+      .scene { z-index: 3; }
+      #captions { z-index: 5; }
+      #card { z-index: 6; }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-j8cu" id="root" data-composition-id="main" data-start="0" data-duration="15.2" data-width="1080" data-height="1920">
+      <!-- 1. the full shot (keeps its sound) -->
+      <div data-hf-id="hf-apnr" id="cam-plate" class="cam">
+        <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:-0.12,&quot;contrast&quot;:0.12,&quot;highlights&quot;:0,&quot;shadows&quot;:-0.1,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:-0.22,&quot;tint&quot;:0.22,&quot;vibrance&quot;:0,&quot;saturation&quot;:-0.05},&quot;details&quot;:{&quot;vignette&quot;:0.35,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-jvc8" id="plate" class="clip" src="assets/speaker.mp4" playsinline data-has-audio="true" data-start="0" data-duration="15.2" data-media-start="0" data-track-index="0"></video>
+      </div>
+      <div data-hf-id="hf-qiud" id="atmos"></div>
+      <div data-hf-id="hf-snk9" id="floor"></div>
+
+      <!-- 2. giant glowing words, between the shot and the cut-out, so they sit behind the head -->
+      <div data-hf-id="hf-iczh" id="words" class="scene" data-composition-id="words" data-composition-src="compositions/words.html" data-start="0" data-duration="15.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- 3. the speaker cut out, over the giant words -->
+      <div data-hf-id="hf-6joj" id="cam-cut" class="cam">
+        <video data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:-0.12,&quot;contrast&quot;:0.12,&quot;highlights&quot;:0,&quot;shadows&quot;:-0.1,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:-0.22,&quot;tint&quot;:0.22,&quot;vibrance&quot;:0,&quot;saturation&quot;:-0.05},&quot;details&quot;:{&quot;vignette&quot;:0.35,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-ixcu" id="cutout" class="clip" src="assets/speaker_cutout.webm" muted playsinline data-layout-allow-occlusion="" data-start="0" data-duration="15.2" data-media-start="0" data-track-index="2"></video>
+      </div>
+
+      <!-- 4. kicker line + chest captions, timed to the words -->
+      <div data-hf-id="hf-n224" id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="15.2" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+
+      <!-- 5. lavender cutaway card -->
+      <div data-hf-id="hf-z53n" id="card" data-composition-id="card" data-composition-src="compositions/card.html" data-start="11.1" data-duration="1.65" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const cams = ["#cam-plate", "#cam-cut"];
+
+      // open: settle in from a slight push
+      tl.fromTo(cams, { scale: 1.06 }, { scale: 1.0, duration: 1.4, ease: "power3.out" }, 0);
+      // "so I'm constantly aware...": hard cut in tighter
+      tl.set(cams, { scale: 1.12 }, 1.5);
+      // breather while he talks it through: slow push in
+      tl.fromTo(cams, { scale: 1.0 }, { scale: 1.1, duration: 4.8, ease: "none" }, 4.2);
+      // "you can develop an awareness": cut back wide
+      tl.set(cams, { scale: 1.0 }, 9.0);
+      // after the card: tight on "it's a lack of awareness", easing in
+      tl.fromTo(cams, { scale: 1.08 }, { scale: 1.16, duration: 2.45, ease: "power1.inOut" }, 12.75);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
