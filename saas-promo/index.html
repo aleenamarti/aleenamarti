@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0b0d1a;
+        --panel: #151933;
+        --line: #262b52;
+        --ink: #ffffff;
+        --muted: #9aa3c7;
+        --accent: #7c5cff;
+        --accent-2: #22d3ee;
+        --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative; width: 100%; height: 100%;
+        font-family: var(--font-display); color: var(--ink);
+        background: radial-gradient(1200px 700px at 50% 40%, #1b1f45 0%, var(--ground) 70%);
+      }
+      .clip {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+      }
+
+      /* Scene 1: hook */
+      .logo { display: flex; align-items: center; gap: 24px; }
+      .logo-mark {
+        width: 96px; height: 96px; border-radius: 26px;
+        background: linear-gradient(135deg, #5b3df5, #0e7490);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 56px; font-weight: 800;
+      }
+      .logo-word { font-size: 88px; font-weight: 800; letter-spacing: -0.04em; }
+      .tagline { margin-top: 36px; font-size: 44px; color: var(--muted); letter-spacing: -0.01em; }
+
+      /* Scene 2: dashboard */
+      .s2-title { font-size: 60px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 56px; }
+      .s2-title span { color: var(--accent-2); }
+      .dash { display: flex; gap: 40px; }
+      .card {
+        background: var(--panel); border: 2px solid var(--line); border-radius: 28px;
+        padding: 40px 48px; width: 520px; height: 420px;
+        display: flex; flex-direction: column;
+      }
+      .card-label { font-size: 30px; color: var(--muted); }
+      .card-value { font-size: 96px; font-weight: 800; letter-spacing: -0.04em; margin-top: 12px; }
+      .card-delta { font-size: 28px; color: #4ade80; margin-top: 8px; }
+      .bars { flex: 1; display: flex; align-items: flex-end; gap: 22px; }
+      .bar {
+        flex: 1; border-radius: 10px 10px 4px 4px;
+        background: linear-gradient(180deg, var(--accent-2), var(--accent));
+        transform-origin: bottom;
+      }
+
+      /* Scene 3: CTA */
+      .cta-title { font-size: 96px; font-weight: 800; letter-spacing: -0.04em; text-align: center; line-height: 1.05; }
+      .cta-btn {
+        margin-top: 56px; padding: 28px 64px; border-radius: 999px;
+        background: linear-gradient(135deg, #5b3df5, #0e7490);
+        font-size: 40px; font-weight: 700;
+      }
+      .cta-url { margin-top: 32px; font-size: 32px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+
+      <section id="s1" class="clip" data-start="0" data-duration="3.2" data-track-index="0">
+        <div class="logo">
+          <div class="logo-mark" id="mark">F</div>
+          <div class="logo-word" id="word">Flowly</div>
+        </div>
+        <p class="tagline" id="tagline">Your team's work, finally in one place.</p>
+      </section>
+
+      <section id="s2" class="clip" data-start="3.2" data-duration="3.8" data-track-index="0">
+        <h2 class="s2-title" id="s2-title">See growth <span>in real time</span></h2>
+        <div class="dash">
+          <div class="card" id="card-a">
+            <div class="card-label">Monthly revenue</div>
+            <div class="card-value">$<span id="rev">0</span>k</div>
+            <div class="card-delta">▲ 38% this quarter</div>
+          </div>
+          <div class="card" id="card-b">
+            <div class="card-label">Weekly active users</div>
+            <div class="bars">
+              <div class="bar" style="height: 30%"></div>
+              <div class="bar" style="height: 45%"></div>
+              <div class="bar" style="height: 40%"></div>
+              <div class="bar" style="height: 62%"></div>
+              <div class="bar" style="height: 74%"></div>
+              <div class="bar" style="height: 96%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s3" class="clip" data-start="7" data-duration="3" data-track-index="0">
+        <h1 class="cta-title" id="cta-title">Less busywork.<br />More shipping.</h1>
+        <div class="cta-btn" id="cta-btn">Start free today</div>
+        <div class="cta-url" id="cta-url">flowly.app</div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Scene 1: logo pops in, word slides, tagline rises
+      tl.fromTo("#mark", { scale: 0.7, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.8)" }, 0);
+      tl.fromTo("#word", { opacity: 0.25, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+      tl.fromTo("#tagline", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.7);
+      tl.to("#s1 .logo, #tagline", { opacity: 0, y: -30, duration: 0.4, ease: "power2.in" }, 2.8);
+
+      // Scene 2: title, cards rise, counter and bars grow
+      tl.fromTo("#s2-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.3);
+      tl.fromTo("#card-a", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.5);
+      tl.fromTo("#card-b", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.65);
+      const rev = { v: 0 };
+      tl.fromTo(rev, { v: 0 }, {
+        v: 128, duration: 1.6, ease: "power2.out",
+        onUpdate: () => { document.getElementById("rev").textContent = Math.round(rev.v); },
+      }, 4.0);
+      tl.fromTo("#card-b .bar", { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power3.out", stagger: 0.1 }, 4.0);
+      tl.to("#s2-title, #card-a, #card-b", { opacity: 0, y: -30, duration: 0.4, ease: "power2.in" }, 6.6);
+
+      // Scene 3: CTA
+      tl.fromTo("#cta-title", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 7.1);
+      tl.fromTo("#cta-btn", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 7.45);
+      tl.fromTo("#cta-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.6);
+      tl.to("#cta-btn", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 8.6);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
