@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: #000;
+      }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      /* Punch-in is applied to this wrapper, never to the video itself. */
+      #punch {
+        position: absolute; inset: 0;
+        transform-origin: 50% 45%;
+      }
+      .clip { position: absolute; inset: 0; }
+      video.clip { width: 100%; height: 100%; object-fit: cover; }
+      #fade { position: absolute; inset: 0; background: #000; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+      <div id="punch">
+        <video id="shot-a" class="clip" src="assets/sunset.mp4" muted playsinline
+          data-start="0" data-duration="5" data-media-start="0" data-track-index="0"></video>
+        <video id="shot-b" class="clip" src="assets/sunset.mp4" muted playsinline
+          data-start="5" data-duration="5" data-media-start="0" data-track-index="0"></video>
+      </div>
+      <div id="fade"></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Slow, steady punch-in across the whole piece (1.0 -> 1.15).
+      tl.fromTo("#punch", { scale: 1.0 }, { scale: 1.15, duration: 10, ease: "none" }, 0);
+
+      // Fade up from black, fade out to black.
+      tl.fromTo("#fade", { opacity: 1 }, { opacity: 0, duration: 0.8, ease: "power1.out" }, 0);
+      tl.to("#fade", { opacity: 1, duration: 0.8, ease: "power1.in" }, 9.2);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
